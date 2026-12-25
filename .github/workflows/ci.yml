@@ -41,7 +41,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            glib-2.0-bin gnome-shell
+            libglib2.0-bin gnome-shell
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.3
