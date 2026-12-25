@@ -1,0 +1,29 @@
+[package]
+name = "braid-desktop"
+description = "Linux desktop integrations (MPRIS, UPower, PulseAudio, notifications, remote input, SFTP, contacts and SMS stores)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+braid-proto = { workspace = true }
+
+async-trait = { workspace = true }
+anyhow = { workspace = true }
+futures = { workspace = true }
+png = { workspace = true }
+turso = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tokio-stream = { workspace = true }
+tracing = { workspace = true }
+url = { workspace = true }
+zbus = { workspace = true }
+evdev = "0.13"
+
+[lints]
+workspace = true

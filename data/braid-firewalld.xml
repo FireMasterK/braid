@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-License-Identifier: GPL-3.0-or-later
+SPDX-FileCopyrightText: Braid Developers
+
+Braid listens for KDE Connect discovery on UDP 1716 and for connections and
+payload transfers on TCP 1716-1764.
+-->
+<service>
+  <short>Braid</short>
+  <description>Braid (KDE Connect) device discovery and connection service.</description>
+  <port protocol="udp" port="1716"/>
+  <port protocol="tcp" port="1716-1764"/>
+</service>

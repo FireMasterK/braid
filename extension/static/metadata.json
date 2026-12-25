@@ -1,0 +1,10 @@
+{
+  "uuid": "braid@braid.dev",
+  "name": "Braid",
+  "description": "KDE Connect for GNOME: pair your phone, share files and URLs, mirror notifications with inline replies, read the clipboard, browse the phone's filesystem and use it as a remote trackpad.",
+  "shell-version": ["51"],
+  "settings-schema": "org.gnome.shell.extensions.braid",
+  "gettext-domain": "braid",
+  "url": "https://braid.dev",
+  "version-name": "0.1.0"
+}

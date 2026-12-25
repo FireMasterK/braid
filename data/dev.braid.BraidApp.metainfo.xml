@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>dev.braid.BraidApp</id>
+  <name>Braid</name>
+  <summary>Integrate your phone with your desktop</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer id="dev.braid">
+    <name>Braid contributors</name>
+  </developer>
+  <url type="homepage">https://braid.dev</url>
+  <description>
+    <p>
+      Braid speaks the KDE Connect protocol. It pairs your phone with your
+      desktop over the local network so you can share files and URLs, mirror
+      notifications and reply to them, read and send SMS, control media
+      playback, use your phone as a remote trackpad and keyboard, browse the
+      phone's filesystem and ring it when it goes missing.
+    </p>
+  </description>
+  <launchable type="desktop-id">dev.braid.BraidApp.desktop</launchable>
+  <provides>
+    <binary>braid-app</binary>
+  </provides>
+  <categories>
+    <category>Utility</category>
+    <category>Network</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+</component>

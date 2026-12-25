@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=dev.braid.Daemon
+Exec=@LIBEXECDIR@/braidd
+SystemdService=braidd.service

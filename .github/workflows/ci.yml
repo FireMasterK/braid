@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          pacman -Syu --noconfirm --needed \
+            base-devel git curl ca-certificates perl pkgconf cmake nasm \
+            gtk4 libadwaita dbus appstream desktop-file-utils
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Validate desktop and AppStream metadata
+        run: |
+          mkdir -p /tmp/braid-validate/bin /tmp/braid-validate/libexec
+          sh data/expand-templates.sh /tmp/braid-validate/libexec /tmp/braid-validate/bin
+          desktop-file-validate data/dev.braid.BraidApp.desktop
+          appstreamcli validate --pedantic --no-net data/dev.braid.BraidApp.metainfo.xml
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Test
+        run: dbus-run-session -- cargo test --workspace
+
+  extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GNOME tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            glib-2.0-bin gnome-shell
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+      - name: Install extension dependencies
+        working-directory: extension
+        run: bun install --frozen-lockfile
+      - name: Typecheck
+        working-directory: extension
+        run: bun run typecheck
+      - name: Build
+        working-directory: extension
+        run: bun run build
+      - name: Pack the extension
+        run: |
+          gnome-extensions pack --force \
+            --schema=schemas/org.gnome.shell.extensions.braid.gschema.xml \
+            -o dist extension/build/braid@braid.dev
+      - name: Upload extension bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: braid-shell-extension
+          path: dist/braid@braid.dev.shell-extension.zip

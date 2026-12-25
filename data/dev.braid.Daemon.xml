@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+SPDX-License-Identifier: GPL-3.0-or-later
+SPDX-FileCopyrightText: Braid Developers
+
+The braid daemon's session bus API. `dev.braid.Daemon1` implements
+org.freedesktop.DBus.ObjectManager, which is not repeated here.
+-->
+<node>
+  <interface name="dev.braid.Daemon1">
+    <property name="Id" type="s" access="read"/>
+    <property name="Name" type="s" access="readwrite"/>
+    <property name="Type" type="s" access="read"/>
+    <property name="Discoverable" type="b" access="readwrite"/>
+    <property name="ClipboardSend" type="b" access="readwrite"/>
+    <property name="ClipboardReceive" type="b" access="readwrite"/>
+    <property name="ClipboardSyncOnConnect" type="b" access="readwrite"/>
+    <property name="ClipboardShareFiles" type="b" access="readwrite"/>
+    <property name="ClipboardMaxFileSize" type="u" access="readwrite"/>
+    <property name="CallRingingVolume" type="s" access="readwrite"/>
+    <property name="CallRingingPause" type="b" access="readwrite"/>
+    <property name="CallTalkingVolume" type="s" access="readwrite"/>
+    <property name="CallTalkingMicrophone" type="b" access="readwrite"/>
+    <property name="CallTalkingPause" type="b" access="readwrite"/>
+    <property name="Devices" type="ao" access="read"/>
+    <property name="ProtocolVersion" type="i" access="read"/>
+    <property name="AvailablePlugins" type="a(sssb)" access="read"/>
+    <property name="Commands" type="a(sss)" access="read"/>
+
+    <method name="Broadcast">
+      <arg type="s" name="Address" direction="in"/>
+    </method>
+    <method name="SetName">
+      <arg type="s" name="Name" direction="in"/>
+    </method>
+    <method name="SetCommands">
+      <arg type="a(sss)" name="Commands" direction="in"/>
+    </method>
+    <method name="SetPluginEnabled">
+      <arg type="s" name="Plugin" direction="in"/>
+      <arg type="b" name="Enabled" direction="in"/>
+    </method>
+  </interface>
+
+  <interface name="dev.braid.Device1">
+    <property name="Id" type="s" access="read"/>
+    <property name="Name" type="s" access="read"/>
+    <property name="Type" type="s" access="read"/>
+    <property name="IconName" type="s" access="read"/>
+    <property name="Connected" type="b" access="read"/>
+    <property name="Paired" type="b" access="read"/>
+    <property name="EncryptionInfo" type="s" access="read"/>
+    <property name="PairState" type="s" access="read"/>
+    <property name="VerificationKey" type="s" access="read"/>
+    <property name="Host" type="s" access="read"/>
+    <property name="IncomingCapabilities" type="as" access="read"/>
+    <property name="OutgoingCapabilities" type="as" access="read"/>
+    <property name="Plugins" type="as" access="read"/>
+
+    <method name="Pair"/>
+    <method name="Unpair"/>
+    <method name="AcceptPair"/>
+    <method name="RejectPair"/>
+    <method name="SetPluginEnabled">
+      <arg type="s" name="Plugin" direction="in"/>
+      <arg type="b" name="Enabled" direction="in"/>
+    </method>
+  </interface>
+
+  <interface name="dev.braid.Plugin.Ping1">
+    <method name="Send">
+      <arg type="s" name="Message" direction="in"/>
+    </method>
+  </interface>
+
+  <interface name="dev.braid.Plugin.Battery1">
+    <property name="Charge" type="i" access="read"/>
+    <property name="Charging" type="b" access="read"/>
+    <property name="ThresholdEvent" type="i" access="read"/>
+    <method name="Request"/>
+  </interface>
+
+  <interface name="dev.braid.Plugin.Share1">
+    <method name="ShareFiles">
+      <arg type="as" name="Uris" direction="in"/>
+    </method>
+    <method name="ShareText">
+      <arg type="s" name="Text" direction="in"/>
+    </method>
+    <method name="ShareUrl">
+      <arg type="s" name="Url" direction="in"/>
+    </method>
+    <signal name="TransferProgress">
+      <arg type="s" name="Uuid"/>
+      <arg type="s" name="Filename"/>
+      <arg type="t" name="Bytes"/>
+      <arg type="t" name="Total"/>
+      <arg type="b" name="Sent"/>
+      <arg type="b" name="Completed"/>
+    </signal>
+    <signal name="FileReceived">
+      <arg type="s" name="Path"/>
+    </signal>
+    <signal name="BatchReceived">
+      <arg type="x" name="NumberOfFiles"/>
+      <arg type="x" name="TotalPayloadSize"/>
+    </signal>
+  </interface>
+
+  <interface name="dev.braid.Plugin.ShareInputDevices1">
+    <property name="ReleaseDeltaX" type="d" access="read"/>
+    <property name="ReleaseDeltaY" type="d" access="read"/>
+    <method name="RequestInput">
+      <arg type="x" name="Edge" direction="in"/>
+      <arg type="d" name="DeltaX" direction="in"/>
+      <arg type="d" name="DeltaY" direction="in"/>
+    </method>
+    <method name="Release">
+      <arg type="d" name="DeltaX" direction="in"/>
+      <arg type="d" name="DeltaY" direction="in"/>
+    </method>
+    <signal name="InputRequested">
+      <arg type="x" name="ExitEdge"/>
+      <arg type="d" name="DeltaX"/>
+      <arg type="d" name="DeltaY"/>
+    </signal>
+    <signal name="InputReleased">
+      <arg type="d" name="DeltaX"/>
+      <arg type="d" name="DeltaY"/>
+    </signal>
+  </interface>
+
+  <interface name="dev.braid.Plugin.Digitizer1">
+    <property name="Active" type="b" access="read"/>
+    <property name="Width" type="x" access="read"/>
+    <property name="Height" type="x" access="read"/>
+    <method name="Start">
+      <arg type="x" name="Width" direction="in"/>
+      <arg type="x" name="Height" direction="in"/>
+      <arg type="x" name="ResolutionX" direction="in"/>
+      <arg type="x" name="ResolutionY" direction="in"/>
+    </method>
+    <method name="Stop"/>
+    <method name="SendPen">
+      <arg type="b" name="Active" direction="in"/>
+      <arg type="b" name="Touching" direction="in"/>
+      <arg type="s" name="Tool" direction="in"/>
+      <arg type="d" name="X" direction="in"/>
+      <arg type="d" name="Y" direction="in"/>
+      <arg type="d" name="Pressure" direction="in"/>
+    </method>
+    <signal name="SessionChanged">
+      <arg type="b" name="Active"/>
+      <arg type="x" name="Width"/>
+      <arg type="x" name="Height"/>
+    </signal>
+    <signal name="Pen">
+      <arg type="b" name="Active"/>
+      <arg type="b" name="Touching"/>
+      <arg type="s" name="Tool"/>
+      <arg type="d" name="X"/>
+      <arg type="d" name="Y"/>
+      <arg type="d" name="Pressure"/>
+    </signal>
+  </interface>
+
+  <interface name="dev.braid.Plugin.VirtualMonitor1">
+    <property name="Resolutions" type="a(sd)" access="read"/>
+    <property name="SupportsRdp" type="b" access="read"/>
+    <property name="SupportsVirtMon" type="b" access="read"/>
+    <property name="Failed" type="s" access="read"/>
+    <method name="Request">
+      <arg type="s" name="Protocol" direction="in"/>
+      <arg type="s" name="Username" direction="in"/>
+      <arg type="s" name="Password" direction="in"/>
+      <arg type="q" name="Port" direction="in"/>
+    </method>
+    <signal name="CapabilitiesChanged">
+      <arg type="a(sd)" name="Resolutions"/>
+      <arg type="b" name="SupportsRdp"/>
+      <arg type="b" name="SupportsVirtMon"/>
+      <arg type="s" name="Failed"/>
+    </signal>
+  </interface>
+
+  <interface name="dev.braid.Plugin.Clipboard1">
+    <property name="LocalTimestamp" type="x" access="read"/>
+    <method name="SendClipboard">
+      <arg type="s" name="Content" direction="in"/>
+    </method>
+  </interface>
+
+  <interface name="dev.braid.Plugin.Notifications1">
+    <method name="Send">
+      <arg type="s" name="AppName" direction="in"/>
+      <arg type="s" name="Id" direction="in"/>
+      <arg type="s" name="Summary" direction="in"/>
+      <arg type="s" name="Body" direction="in"/>
+      <arg type="as" name="Actions" direction="in"/>
+      <arg type="a{sv}" name="Hints" direction="in"/>
+      <arg type="b" name="Silent" direction="in"/>
+    </method>
+    <method name="Close">
+      <arg type="s" name="Id" direction="in"/>
+    </method>
+    <method name="Reply">
+      <arg type="s" name="RequestReplyId" direction="in"/>
+      <arg type="s" name="Message" direction="in"/>
+    </method>
+    <method name="InvokeAction">
+      <arg type="s" name="Id" direction="in"/>
+      <arg type="s" name="Key" direction="in"/>
+    </method>
+    <method name="RequestAll"/>
+  </interface>
+
+  <interface name="dev.braid.Plugin.FindMyPhone1">
+    <method name="Ring">
+      <arg type="b" name="Silent" direction="in"/>
+    </method>
+  </interface>
+
+  <interface name="dev.braid.Plugin.Lock1">
+    <property name="Locked" type="b" access="read"/>
+    <property name="LockStateKnown" type="b" access="read"/>
+    <method name="Request"/>
+    <method name="SetLocked">
+      <arg type="b" name="Locked" direction="in"/>
+    </method>
+  </interface>
+
+  <interface name="dev.braid.Plugin.Mpris1">
+    <property name="Players" type="as" access="read"/>
+    <method name="RequestPlayerList"/>
+    <method name="RequestNowPlaying">
+      <arg type="s" name="Player" direction="in"/>
+    </method>
+    <method name="Control">
+      <arg type="s" name="Player" direction="in"/>
+      <arg type="s" name="Action" direction="in"/>
+    </method>
+    <method name="SetVolume">
+      <arg type="s" name="Player" direction="in"/>
+      <arg type="i" name="Volume" direction="in"/>
+    </method>
+    <method name="Seek">
+      <arg type="s" name="Player" direction="in"/>
+      <arg type="x" name="OffsetMicroseconds" direction="in"/>
+    </method>
+    <method name="SetPosition">
+      <arg type="s" name="Player" direction="in"/>
+      <arg type="x" name="PositionSeconds" direction="in"/>
+    </method>
+  </interface>
+
+  <interface name="dev.braid.Plugin.RunCommand1">
+    <property name="Commands" type="a{ss}" access="read"/>
+    <property name="Output" type="aa{sv}" access="read"/>
+    <method name="RequestCommands"/>
+    <method name="Run">
+      <arg type="s" name="Key" direction="in"/>
+    </method>
+    <method name="Stop"/>
+    <method name="SetCommands">
+      <arg type="a{ss}" name="Commands" direction="in"/>
+    </method>
+    <signal name="OutputChanged">
+      <arg type="aa{sv}" name="Output"/>
+    </signal>
+  </interface>
+
+  <interface name="dev.braid.Plugin.SystemVolume1">
+    <property name="Sinks" type="aa{sv}" access="read"/>
+    <method name="RequestSinks"/>
+    <method name="SetVolume">
+      <arg type="s" name="Name" direction="in"/>
+      <arg type="i" name="Volume" direction="in"/>
+    </method>
+    <method name="SetMuted">
+      <arg type="s" name="Name" direction="in"/>
+      <arg type="b" name="Muted" direction="in"/>
+    </method>
+    <method name="SetDefault">
+      <arg type="s" name="Name" direction="in"/>
+    </method>
+  </interface>
+
+  <interface name="dev.braid.Audio1">
+    <property name="Sinks" type="aa{sv}" access="read"/>
+    <method name="RequestSinks"/>
+    <method name="SetVolume">
+      <arg type="s" name="Name" direction="in"/>
+      <arg type="i" name="Volume" direction="in"/>
+    </method>
+    <method name="SetMuted">
+      <arg type="s" name="Name" direction="in"/>
+      <arg type="b" name="Muted" direction="in"/>
+    </method>
+    <method name="SetDefault">
+      <arg type="s" name="Name" direction="in"/>
+    </method>
+  </interface>
+
+  <interface name="dev.braid.Plugin.Connectivity1">
+    <property name="NetworkType" type="s" access="read"/>
+    <property name="SignalStrength" type="i" access="read"/>
+    <property name="SubscriptionName" type="s" access="read"/>
+    <method name="Request"/>
+  </interface>
+
+  <interface name="dev.braid.Plugin.Mousepad1">
+    <property name="KeyboardState" type="b" access="read"/>
+    <method name="SendPointer">
+      <arg type="a{sv}" name="Event" direction="in"/>
+    </method>
+    <method name="SendPresenter">
+      <arg type="a{sv}" name="Event" direction="in"/>
+    </method>
+    <method name="SendKeyboardState">
+      <arg type="b" name="State" direction="in"/>
+    </method>
+    <signal name="Echo">
+      <arg type="s" name="Key"/>
+      <arg type="x" name="SpecialKey"/>
+    </signal>
+  </interface>
+
+  <interface name="dev.braid.Plugin.Sftp1">
+    <property name="Mounted" type="b" access="read"/>
+    <property name="MountPoint" type="s" access="read"/>
+    <property name="Uri" type="s" access="read"/>
+    <property name="Folders" type="a(ss)" access="read"/>
+    <method name="Mount"/>
+    <method name="Unmount"/>
+  </interface>
+
+  <interface name="dev.braid.Plugin.Contacts1">
+    <property name="Contacts" type="aa{sv}" access="read"/>
+    <method name="Refresh"/>
+    <method name="RequestVCards">
+      <arg type="as" name="Uids" direction="in"/>
+    </method>
+  </interface>
+
+  <interface name="dev.braid.Plugin.Sms1">
+    <property name="Conversations" type="aa{sv}" access="read"/>
+    <method name="RequestConversations">
+      <arg type="i" name="RangeStart" direction="in"/>
+      <arg type="i" name="RangeEnd" direction="in"/>
+    </method>
+    <method name="RequestConversation">
+      <arg type="s" name="ThreadId" direction="in"/>
+    </method>
+    <method name="RequestThreads"/>
+    <method name="Messages">
+      <arg type="s" name="ThreadId" direction="in"/>
+      <arg type="aa{sv}" name="Messages" direction="out"/>
+    </method>
+    <method name="MarkRead">
+      <arg type="s" name="ThreadId" direction="in"/>
+    </method>
+    <method name="Send">
+      <arg type="as" name="Addresses" direction="in"/>
+      <arg type="s" name="Body" direction="in"/>
+      <arg type="x" name="SubId" direction="in"/>
+    </method>
+    <method name="RequestAttachment">
+      <arg type="x" name="PartId" direction="in"/>
+      <arg type="s" name="UniqueIdentifier" direction="in"/>
+    </method>
+    <method name="AttachmentPath">
+      <arg type="s" name="UniqueIdentifier" direction="in"/>
+      <arg type="s" name="Path" direction="out"/>
+    </method>
+    <method name="SendWithAttachments">
+      <arg type="as" name="Addresses" direction="in"/>
+      <arg type="s" name="Body" direction="in"/>
+      <arg type="as" name="Files" direction="in"/>
+    </method>
+    <signal name="MessagesReceived">
+      <arg type="aa{sv}" name="Messages"/>
+    </signal>
+    <signal name="AttachmentReceived">
+      <arg type="s" name="UniqueIdentifier"/>
+      <arg type="s" name="Filename"/>
+      <arg type="s" name="Path"/>
+      <arg type="t" name="Size"/>
+    </signal>
+  </interface>
+
+  <interface name="dev.braid.Plugin.Telephony1">
+    <property name="Event" type="s" access="read"/>
+    <property name="DisplayName" type="s" access="read"/>
+    <property name="Address" type="s" access="read"/>
+    <property name="Thumbnail" type="s" access="read"/>
+    <property name="RingingVolume" type="s" access="readwrite"/>
+    <property name="RingingPause" type="b" access="readwrite"/>
+    <property name="TalkingVolume" type="s" access="readwrite"/>
+    <property name="TalkingMicrophone" type="b" access="readwrite"/>
+    <property name="TalkingPause" type="b" access="readwrite"/>
+    <method name="ResetPolicy"/>
+    <method name="Mute"/>
+  </interface>
+
+  <!-- Exported by the GNOME Shell extension, consumed by the daemon. -->
+  <interface name="dev.braid.Shell1">
+    <property name="HasClipboard" type="b" access="read"/>
+    <method name="GetClipboard">
+      <arg type="s" name="Content" direction="out"/>
+    </method>
+    <method name="SetClipboard">
+      <arg type="s" name="Content" direction="in"/>
+    </method>
+    <method name="ExportClipboard">
+      <arg type="s" name="OutDir" direction="in"/>
+      <arg type="t" name="MaxBytes" direction="in"/>
+      <arg type="s" name="Kind" direction="out"/>
+      <arg type="s" name="Mimetype" direction="out"/>
+      <arg type="s" name="Value" direction="out"/>
+    </method>
+    <method name="ImportClipboard">
+      <arg type="s" name="Path" direction="in"/>
+      <arg type="b" name="IsImage" direction="in"/>
+    </method>
+    <method name="ShowNotification">
+      <arg type="a{sv}" name="Notification" direction="in"/>
+      <arg type="s" name="Token" direction="out"/>
+    </method>
+    <method name="WithdrawNotification">
+      <arg type="s" name="Token" direction="in"/>
+    </method>
+    <signal name="ClipboardOwnerChanged">
+      <arg type="s" name="Owner"/>
+    </signal>
+  </interface>
+</node>

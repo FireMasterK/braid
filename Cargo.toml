@@ -1,0 +1,121 @@
+[workspace]
+members = [
+  "crates/braid-proto",
+  "crates/braid-desktop",
+  "crates/braid-core",
+  "crates/braid-dbus",
+  "crates/braidd",
+  "crates/braid-cli",
+  "crates/braid-app",
+]
+resolver = "3"
+
+[workspace.package]
+authors = ["Braid Developers"]
+edition = "2024"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/FireMasterK/Braid"
+rust-version = "1.95"
+version = "0.1.0"
+
+[workspace.dependencies]
+braid-core = {path = "crates/braid-core"}
+braid-dbus = {path = "crates/braid-dbus"}
+braid-desktop = {path = "crates/braid-desktop"}
+braid-proto = {path = "crates/braid-proto"}
+
+# Async runtime and networking
+bytes = "1"
+crossfire = "3.1"
+futures = "0.3"
+mdns-sd = "0.22"
+socket2 = {version = "0.6", features = ["all"]}
+tokio = {version = "1.54.0", features = [
+  "rt-multi-thread",
+  "macros",
+  "net",
+  "sync",
+  "time",
+  "io-util",
+  "signal",
+  "fs",
+  "process",
+]}
+tokio-util = {version = "0.7", features = ["rt"]}
+
+# TLS
+rcgen = {version = "0.14.10", default-features = false, features = [
+  "pem",
+  "crypto",
+  "aws_lc_rs",
+]}
+rustls = {version = "0.23", default-features = false, features = [
+  "aws_lc_rs",
+  "std",
+  "logging",
+  "tls12",
+]}
+rustls-pemfile = "2"
+tokio-rustls = {version = "0.26", default-features = false, features = [
+  "aws_lc_rs",
+  "tls12",
+]}
+x509-parser = "0.18"
+
+aws-lc-rs = {version = "1.18", default-features = false, features = ["aws-lc-sys"]}
+
+# Serialization
+serde = {version = "1", features = ["derive"]}
+serde_json = "1"
+serde_repr = "0.1"
+toml = "1.1.8"
+
+# D-Bus
+zbus = {version = "6.3", default-features = false, features = [
+  "tokio",
+  "proxy",
+  "service",
+  "object-manager",
+]}
+
+# Errors and logging
+anyhow = "1"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = {version = "0.3", features = ["env-filter", "fmt"]}
+
+# Utilities
+base64 = "0.23.1"
+# Raw notification pixels (`image-data` hints) have to become a real image file
+# before they can travel as a payload; every phone client expects PNG or JPEG.
+png = "0.18"
+clap = {version = "4", features = ["derive"]}
+dirs = "7.0.0"
+hex = "0.4"
+libc = "0.2"
+uuid = {version = "1.28.0", default-features = false, features = ["std"]}
+# A pure Rust SQLite: same file format and dialect, async, no C toolchain.
+async-trait = "0.1"
+mime_guess = "2"
+tokio-stream = "0.1"
+turso = "0.9.0-pre.5"
+url = "2"
+
+# GTK stack
+gio = "0.22"
+glib = "0.22"
+gtk = {package = "gtk4", version = "0.11", features = ["v4_18"]}
+libadwaita = {version = "0.9", features = ["v1_7"]}
+
+[workspace.lints.rust]
+missing_debug_implementations = "warn"
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+dbg_macro = "deny"
+todo = "warn"
+unimplemented = "warn"
+
+[profile.release]
+lto = "thin"
+strip = "debuginfo"

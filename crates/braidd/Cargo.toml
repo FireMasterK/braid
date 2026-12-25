@@ -1,0 +1,28 @@
+[package]
+name = "braidd"
+description = "The braid daemon: KDE Connect transport, trust and plugins behind a D-Bus API"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "braidd"
+path = "src/main.rs"
+
+[dependencies]
+braid-core = { workspace = true }
+braid-dbus = { workspace = true }
+braid-desktop = { workspace = true }
+braid-proto = { workspace = true }
+
+anyhow = { workspace = true }
+clap = { workspace = true }
+dirs = { workspace = true }
+futures = { workspace = true }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+zbus = { workspace = true }

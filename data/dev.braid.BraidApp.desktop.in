@@ -1,0 +1,23 @@
+[Desktop Entry]
+Type=Application
+Name=Braid
+GenericName=KDE Connect for GNOME
+Comment=Share files, mirror notifications and control your phone
+Categories=Utility;
+Keywords=KDE;Connect;Phone;Share;Sync;
+Actions=Preferences;Share;
+Exec=@BINDIR@/braid-app
+StartupNotify=true
+StartupWMClass=dev.braid.BraidApp
+Icon=dev.braid.BraidApp
+Terminal=false
+DBusActivatable=true
+X-GNOME-UsesNotifications=true
+
+[Desktop Action Preferences]
+Name=Preferences
+Exec=@BINDIR@/braid-app --preferences
+
+[Desktop Action Share]
+Name=Send Files to Device
+Exec=@BINDIR@/braid-app --share %F

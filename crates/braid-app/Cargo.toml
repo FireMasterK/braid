@@ -1,0 +1,31 @@
+[package]
+name = "braid-app"
+description = "Braid's GTK4/libadwaita companion application"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "braid-app"
+path = "src/main.rs"
+
+[dependencies]
+braid-core = { workspace = true }
+braid-dbus = { workspace = true }
+braid-proto = { workspace = true }
+
+anyhow = { workspace = true }
+clap = { workspace = true }
+crossfire = { workspace = true }
+futures = { workspace = true }
+glib = { workspace = true }
+gio = { workspace = true }
+gtk = { workspace = true }
+libadwaita = { workspace = true }
+tokio = { workspace = true }
+tokio-stream = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+zbus = { workspace = true }

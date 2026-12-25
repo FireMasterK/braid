@@ -1,0 +1,13 @@
+/target
+/dist
+/_install
+*.gresource
+data/braidd.service
+data/dev.braid.Daemon.service
+data/dev.braid.BraidApp.service
+data/dev.braid.BraidApp.desktop
+extension/node_modules/
+extension/build/
+extension/static/schemas/gschemas.compiled
+extension/static/po/*.mo
+__pycache__/

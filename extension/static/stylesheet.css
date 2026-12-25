@@ -1,0 +1,64 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+ * SPDX-FileCopyrightText: Braid Developers
+ *
+ * The extension adds a device row to the quick settings menu, a reply dialog
+ * and a remote trackpad. Everything else is stock shell styling.
+ */
+
+.braid-device-item .braid-device-status {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85em;
+    margin-left: 8px;
+}
+
+.braid-device-item .braid-device-battery {
+    margin-left: 8px;
+}
+
+.braid-audio-row {
+    spacing: 8px;
+}
+
+.braid-empty-item {
+    color: rgba(255, 255, 255, 0.7);
+    font-style: italic;
+}
+
+.braid-reply-dialog .braid-reply-prompt {
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.braid-remote-input .braid-dialog-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.braid-trackpad {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    min-height: 180px;
+    min-width: 320px;
+    margin-bottom: 8px;
+}
+
+.braid-key-row {
+    spacing: 4px;
+    margin-bottom: 8px;
+}
+
+.braid-key-button {
+    padding: 4px 8px;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.braid-key-button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.braid-dialog-hint {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85em;
+}

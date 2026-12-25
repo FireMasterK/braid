@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+SPDX-License-Identifier: GPL-3.0-or-later
+SPDX-FileCopyrightText: Braid Developers
+
+Settings for the braid GNOME Shell extension. Everything that is shared with
+the daemon (the local device name, per-device plugin toggles) lives in
+~/.config/braid and is changed over D-Bus; only presentation choices live here.
+-->
+<schemalist gettext-domain="braid">
+  <schema id="org.gnome.shell.extensions.braid" path="/org/gnome/shell/extensions/braid/">
+    <key name="show-indicator" type="b">
+      <default>true</default>
+      <summary>Panel indicator</summary>
+      <description>Show a panel icon while at least one device is connected.</description>
+    </key>
+    <key name="show-battery" type="b">
+      <default>true</default>
+      <summary>Battery level</summary>
+      <description>Show the phone's battery level in the quick settings device list.</description>
+    </key>
+    <key name="notify-pairing" type="b">
+      <default>true</default>
+      <summary>Pairing requests</summary>
+      <description>Show a notification when a device asks to pair, with the verification key.</description>
+    </key>
+    <key name="notify-telephony" type="b">
+      <default>true</default>
+      <summary>Incoming calls</summary>
+      <description>Show a notification for incoming and ongoing calls, with a mute action.</description>
+    </key>
+    <key name="notify-transfers" type="b">
+      <default>true</default>
+      <summary>File transfers</summary>
+      <description>Show a notification when a file arrives from a device.</description>
+    </key>
+    <key name="notify-battery" type="b">
+      <default>true</default>
+      <summary>Battery warnings</summary>
+      <description>Show a notification when a device's battery is low or fully charged.</description>
+    </key>
+    <key name="command-sort" type="s">
+      <default>'device'</default>
+      <summary>Device order</summary>
+      <description>How devices are ordered in the menu: 'device', 'name' or 'connected'.</description>
+    </key>
+  </schema>
+</schemalist>

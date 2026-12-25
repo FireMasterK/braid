@@ -1,0 +1,15 @@
+[Unit]
+Description=Braid (KDE Connect for GNOME)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=dev.braid.Daemon
+ExecStart=@LIBEXECDIR@/braidd
+Restart=on-failure
+RestartSec=2
+Slice=background.slice
+
+[Install]
+WantedBy=graphical-session.target
