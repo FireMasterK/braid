@@ -37,11 +37,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install GNOME tooling
+      - name: Install build tooling
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            libglib2.0-bin gnome-shell
+            libglib2.0-bin zip
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.3
@@ -56,9 +56,11 @@ jobs:
         run: bun run build
       - name: Pack the extension
         run: |
-          gnome-extensions pack --force \
-            --schema=schemas/org.gnome.shell.extensions.braid.gschema.xml \
-            -o dist extension/build/braid@braid.dev
+          mkdir -p dist
+          cd extension/build/braid@braid.dev
+          zip -q -r "$GITHUB_WORKSPACE/dist/braid@braid.dev.shell-extension.zip" \
+            extension.js metadata.json prefs.js stylesheet.css \
+            schemas/org.gnome.shell.extensions.braid.gschema.xml
       - name: Upload extension bundle
         uses: actions/upload-artifact@v4
         with:
