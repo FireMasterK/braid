@@ -28,9 +28,9 @@ braid-proto = {path = "crates/braid-proto"}
 bytes = "1"
 crossfire = "3.1"
 futures = "0.3"
-mdns-sd = "0.22"
+mdns-sd = "0.23"
 socket2 = {version = "0.6", features = ["all"]}
-tokio = {version = "1.54.0", features = [
+tokio = {version = "1.55.0", features = [
   "rt-multi-thread",
   "macros",
   "net",
@@ -44,7 +44,7 @@ tokio = {version = "1.54.0", features = [
 tokio-util = {version = "0.7", features = ["rt"]}
 
 # TLS
-rcgen = {version = "0.14.10", default-features = false, features = [
+rcgen = {version = "0.14.12", default-features = false, features = [
   "pem",
   "crypto",
   "aws_lc_rs",
@@ -62,16 +62,16 @@ tokio-rustls = {version = "0.26", default-features = false, features = [
 ]}
 x509-parser = "0.18"
 
-aws-lc-rs = {version = "1.18", default-features = false, features = ["aws-lc-sys"]}
+aws-lc-rs = {version = "1.20", default-features = false, features = ["aws-lc-sys"]}
 
 # Serialization
 serde = {version = "1", features = ["derive"]}
 serde_json = "1"
 serde_repr = "0.1"
-toml = "1.1.8"
+toml = "1.2.3"
 
 # D-Bus
-zbus = {version = "6.3", default-features = false, features = [
+zbus = {version = "6.8", default-features = false, features = [
   "tokio",
   "proxy",
   "service",
@@ -93,12 +93,12 @@ clap = {version = "4", features = ["derive"]}
 dirs = "7.0.0"
 hex = "0.4"
 libc = "0.2"
-uuid = {version = "1.28.0", default-features = false, features = ["std"]}
+uuid = {version = "1.30.0", default-features = false, features = ["std"]}
 # A pure Rust SQLite: same file format and dialect, async, no C toolchain.
 async-trait = "0.1"
 mime_guess = "2"
 tokio-stream = "0.1"
-turso = "0.9.0-pre.5"
+turso = "0.9.0-pre.10"
 url = "2"
 
 # GTK stack

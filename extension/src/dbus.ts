@@ -651,7 +651,7 @@ export const Device = GObject.registerClass({
         this.emit('changed');
     }
 
-    private _onSignal(proxy: Gio.DBusProxy, _sender: string, name: string, params: GLib.Variant): void {
+    private _onSignal(proxy: Gio.DBusProxy, _sender: string | null, name: string, params: GLib.Variant): void {
         this.emit('signal', proxy.g_interface_name, name, params);
     }
 });
@@ -975,7 +975,7 @@ export const BraidClient = GObject.registerClass({
         this.emit('daemon-changed');
     }
 
-    private _onManagerSignal(_proxy: Gio.DBusProxy, _sender: string, name: string, params: GLib.Variant): void {
+    private _onManagerSignal(_proxy: Gio.DBusProxy, _sender: string | null, name: string, params: GLib.Variant): void {
         if (name === 'InterfacesAdded') {
             const [path, interfaces] = params.deepUnpack() as [string, ManagedObjects[string]];
 

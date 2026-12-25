@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     container: archlinux:latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install build dependencies
         run: |
           pacman -Syu --noconfirm --needed \
@@ -36,7 +36,7 @@ jobs:
   extension:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install build tooling
         run: |
           sudo apt-get update
@@ -44,7 +44,7 @@ jobs:
             libglib2.0-bin zip
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.3
+          bun-version: 1.5.0
       - name: Install extension dependencies
         working-directory: extension
         run: bun install --frozen-lockfile
@@ -62,7 +62,7 @@ jobs:
             extension.js metadata.json prefs.js stylesheet.css \
             schemas/org.gnome.shell.extensions.braid.gschema.xml
       - name: Upload extension bundle
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: braid-shell-extension
           path: dist/braid@braid.dev.shell-extension.zip
