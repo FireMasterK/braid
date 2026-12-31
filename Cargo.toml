@@ -98,7 +98,7 @@ uuid = {version = "1.30.1", default-features = false, features = ["std"]}
 async-trait = "0.1.95"
 mime_guess = "2"
 tokio-stream = "0.1.19"
-turso = "0.9.0-pre.10"
+turso = "0.9.0-pre.13"
 url = "2.5.9"
 
 # GTK stack
