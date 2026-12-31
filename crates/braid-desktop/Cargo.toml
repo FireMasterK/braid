@@ -23,7 +23,7 @@ tokio-stream = { workspace = true }
 tracing = { workspace = true }
 url = { workspace = true }
 zbus = { workspace = true }
-evdev = "0.13"
+evdev = "0.13.2"
 
 [lints]
 workspace = true
