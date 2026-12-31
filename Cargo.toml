@@ -25,7 +25,7 @@ braid-desktop = {path = "crates/braid-desktop"}
 braid-proto = {path = "crates/braid-proto"}
 
 # Async runtime and networking
-bytes = "1"
+bytes = "1.12.2"
 crossfire = "3.1"
 futures = "0.3"
 mdns-sd = "0.23.1"
