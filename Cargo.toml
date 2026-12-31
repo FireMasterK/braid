@@ -30,7 +30,7 @@ crossfire = "3.1"
 futures = "0.3"
 mdns-sd = "0.23"
 socket2 = {version = "0.6", features = ["all"]}
-tokio = {version = "1.55.0", features = [
+tokio = {version = "1.55.1", features = [
   "rt-multi-thread",
   "macros",
   "net",
