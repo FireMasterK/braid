@@ -41,6 +41,6 @@ uuid = { workspace = true }
 x509-parser = { workspace = true }
 
 [dev-dependencies]
-tempfile = "3"
+tempfile = "3.27.0"
 tokio = { workspace = true, features = ["test-util"] }
 zbus = { workspace = true }
