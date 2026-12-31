@@ -81,8 +81,8 @@ zbus = {version = "6.8", default-features = false, features = [
 # Errors and logging
 anyhow = "1.0.105"
 thiserror = "2"
-tracing = "0.1"
-tracing-subscriber = {version = "0.3", features = ["env-filter", "fmt"]}
+tracing = "0.1.45"
+tracing-subscriber = {version = "0.3.24", features = ["env-filter", "fmt"]}
 
 # Utilities
 base64 = "0.23.1"
