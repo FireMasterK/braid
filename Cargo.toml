@@ -29,7 +29,7 @@ bytes = "1.12.2"
 crossfire = "3.1.25"
 futures = "0.3"
 mdns-sd = "0.23.1"
-socket2 = {version = "0.6", features = ["all"]}
+socket2 = {version = "0.6.7", features = ["all"]}
 tokio = {version = "1.55.1", features = [
   "rt-multi-thread",
   "macros",
