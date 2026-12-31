@@ -80,7 +80,7 @@ zbus = {version = "6.8", default-features = false, features = [
 
 # Errors and logging
 anyhow = "1.0.105"
-thiserror = "2"
+thiserror = "2.0.28"
 tracing = "0.1.45"
 tracing-subscriber = {version = "0.3.24", features = ["env-filter", "fmt"]}
 
