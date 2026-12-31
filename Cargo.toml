@@ -93,7 +93,7 @@ clap = {version = "4.6.10", features = ["derive"]}
 dirs = "7.0.0"
 hex = "0.4.3"
 libc = "0.2"
-uuid = {version = "1.30.0", default-features = false, features = ["std"]}
+uuid = {version = "1.30.1", default-features = false, features = ["std"]}
 # A pure Rust SQLite: same file format and dialect, async, no C toolchain.
 async-trait = "0.1.95"
 mime_guess = "2"
