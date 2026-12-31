@@ -28,7 +28,7 @@ braid-proto = {path = "crates/braid-proto"}
 bytes = "1"
 crossfire = "3.1"
 futures = "0.3"
-mdns-sd = "0.23"
+mdns-sd = "0.23.1"
 socket2 = {version = "0.6", features = ["all"]}
 tokio = {version = "1.55.0", features = [
   "rt-multi-thread",
